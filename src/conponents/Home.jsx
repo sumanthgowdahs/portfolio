@@ -1,13 +1,15 @@
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
-import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React from 'react';
 
 const Home = ({ classname,buttonClass }) => {
-let Navigate = useNavigate()
- let NavigateToAbout = ()=>{
-  Navigate("/about")
- }
+
+  const scrollToAbout = () => {
+    const aboutSection = document.getElementById('about')
+    if (aboutSection) {
+      aboutSection.scrollIntoView({ behavior: 'smooth' })
+    }
+  }
 
   useGSAP(()=>{
     
@@ -58,8 +60,7 @@ let Navigate = useNavigate()
 
 
   return (
-    <div style={classname} className='home'>
-      (
+    <div style={classname} className='home' id="home">
         <div className="introSection">
           <div className='introNames'>
             <h1 className='myName'>H</h1>
@@ -91,12 +92,11 @@ let Navigate = useNavigate()
             <br />
             <p className='introParagraph'>Dive in to see my work and get to know me better!</p>
           <div className='buttonDiv'>
-            <button onClick={NavigateToAbout} className={`homeButton`}><i class="fa-solid fa-circle-arrow-right"></i></button>
+            <button onClick={scrollToAbout} className="homeButton">
+              <i className="fa-solid fa-circle-arrow-right"></i>
+            </button>
           </div>
-          
         </div>
-      )
-       
     </div>
   );
 };

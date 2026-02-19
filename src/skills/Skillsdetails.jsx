@@ -2,13 +2,6 @@ import React from 'react'
 import { SkillsObj } from '../conponents/Data'
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
-// & images import
-import reactImage from './images/react.png' 
-import boostrapImage from './images/bootstrap.png'
-import javascriptImage from './images/javascript.png'
-import htmlImage from './images/html.png'
-import cssImage from './images/css.png'
-import gsapImage from './images/gsap.png'
 
 function Skillsdetails() {
 
@@ -95,7 +88,7 @@ function Skillsdetails() {
                     <h3 className='skillsDescription react'>I am proficient in React, including core concepts such as props, JSX, data binding, and the Context API. I have extensive experience with hooks like useState, useEffect, useContext, useReducer, useCallback, useMemo, and useRef. My expertise also includes handling prop drilling, using fragments, managing routing with libraries like React Router, ensuring type safety with PropTypes, fetching APIs with Axios, optimizing performance with the virtual DOM, and implementing lazy loading.</h3>
                 </div>
                 <div className="box2">
-                    <img className='skillsImage' src={reactImage} alt="" />
+                    <img className='skillsImage' src="/images/skills/react.png" alt="" />
                 </div>
             </div>
 
@@ -105,7 +98,7 @@ function Skillsdetails() {
                     <h3 className='skillsDescription javascript'>I am proficient in advanced JavaScript concepts, including array methods, asynchronous programming with async/await, and ES6 features such as promises and destructuring. Additionally, I have expertise in closures, hoisting, and the 'this' object.</h3>
                 </div>
                 <div className="box2">
-                    <img className='skillsImage' src={javascriptImage} alt="" />
+                    <img className='skillsImage' src="/images/skills/javascript.png" alt="" />
                 </div>
             </div>
             {/* html */}
@@ -114,7 +107,7 @@ function Skillsdetails() {
                     <h3 className='skillsDescription html'>I have a strong command of HTML, encompassing essential elements, semantic markup, forms, and accessibility features. Additionally, I ensure compatibility across different browsers and devices.</h3>
                 </div>
                 <div className="box2">
-                    <img className='skillsImage' src={htmlImage} alt="" />
+                    <img className='skillsImage' src="/images/skills/html.png" alt="" />
                 </div>
             </div>
             {/* css */}
@@ -123,7 +116,7 @@ function Skillsdetails() {
                     <h3 className='skillsDescription css'>My CSS skills cover a broad spectrum, including proficiency in styling elements, layouts, and responsive design using media queries,  modern techniques such as flexbox and grid layouts. With a focus on clean, maintainable code, I strive to create visually appealing and user-friendly interfaces.</h3>
                 </div>
                 <div className="box2">
-                    <img className='skillsImage' src={cssImage} alt="" />
+                    <img className='skillsImage' src="/images/skills/css.png" alt="" />
                 </div>
             </div>
             {/* gsap */}
@@ -132,7 +125,7 @@ function Skillsdetails() {
                     <h3 className='skillsDescription gsap'>Proficient in GSAP, the GreenSock Animation Platform, including advanced features like ScrollTrigger and smooth scrolling. I leverage GSAP to create fluid and engaging animations for web applications, seamlessly integrating scroll-based triggers and achieving smooth transitions and interactive effects. With GSAP's timeline capabilities and plugins, I enhance user experiences with dynamic and visually stunning animations.</h3>
                 </div>
                 <div className="box2">
-                    <img className='skillsImage' src={gsapImage } alt="" />
+                    <img className='skillsImage' src="/images/skills/gsap.png" alt="" />
                 </div>
             </div>
             {/* bootstrap */}
@@ -141,7 +134,7 @@ function Skillsdetails() {
                     <h3 className='skillsDescription'></h3>
                 </div>
                 <div className="box2">
-                    <img className='skillsImage' src={boostrapImage} alt="" />
+                    <img className='skillsImage' src="/images/skills/bootstrap.png" alt="" />
                 </div>
             </div>
         </div>

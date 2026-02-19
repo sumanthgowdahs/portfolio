@@ -4,7 +4,6 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import SkillsAll from '../skills/SkillsAll'
 import Skillsdetails from '../skills/Skillsdetails'
-import { Navigate, useNavigate } from 'react-router-dom'
 
 
 gsap.registerPlugin(ScrollTrigger);
@@ -12,19 +11,21 @@ gsap.registerPlugin(ScrollTrigger);
 
 
 function Skills() {
-  let Navigate = useNavigate()
-
   let tl = gsap.timeline()
-  
 
-  let navigateToAbout = ()=>{
-    console.log("about");
-    Navigate('/about')
-  }
-  let navigateToProjects = ()=>{
-    Navigate('/projects')
+  const scrollToAbout = () => {
+    const aboutSection = document.getElementById('about')
+    if (aboutSection) {
+      aboutSection.scrollIntoView({ behavior: 'smooth' })
+    }
   }
 
+  const scrollToProjects = () => {
+    const projectsSection = document.getElementById('projects')
+    if (projectsSection) {
+      projectsSection.scrollIntoView({ behavior: 'smooth' })
+    }
+  }
 
 
   useGSAP(() => {
@@ -65,8 +66,7 @@ tl.to('.lastButton',{
 
 
   return (
- 
-    <div className='Skills'>
+    <div className='Skills' id="skills">
       
       <div className="skillHeading">
         <h1 className='skillletter'>S</h1>
@@ -80,8 +80,8 @@ tl.to('.lastButton',{
       <SkillsAll/>
       <Skillsdetails/>
       <div className='buttonDiv'>
-      <button onClick={navigateToAbout} className='lastButton' ><i class="fa-solid fa-circle-arrow-left"></i></button>
-        <button onClick={navigateToProjects} className='nextButton' ><i class="fa-solid fa-circle-arrow-right"></i></button>
+      <button onClick={scrollToAbout} className='lastButton' ><i className="fa-solid fa-circle-arrow-left"></i></button>
+        <button onClick={scrollToProjects} className='nextButton' ><i className="fa-solid fa-circle-arrow-right"></i></button>
       </div>
     </div>
   )

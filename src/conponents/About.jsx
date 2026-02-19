@@ -2,24 +2,23 @@ import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import React from 'react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import image from "./download.jpeg"
-import profilePic from './pofilepic.jpg'
-import { useNavigate } from 'react-router-dom'
-
-
 
 gsap.registerPlugin(ScrollTrigger);
 
-
-
 function About({ classname, buttonClass }) {
-  let Navigate = useNavigate()
 
-  let navigateToSkills = () => {
-    Navigate('/skills')
+  const scrollToSkills = () => {
+    const skillsSection = document.getElementById('skills')
+    if (skillsSection) {
+      skillsSection.scrollIntoView({ behavior: 'smooth' })
+    }
   }
-  let navigateToHome = ()=>{
-    Navigate('/')
+
+  const scrollToHome = () => {
+    const homeSection = document.getElementById('home')
+    if (homeSection) {
+      homeSection.scrollIntoView({ behavior: 'smooth' })
+    }
   }
 
   useGSAP(() => {
@@ -107,7 +106,7 @@ function About({ classname, buttonClass }) {
 
   })
   return (
-    <div style={classname} className='about'>
+    <div style={classname} className='about' id="about">
       
 
       <div className="aboutHeadingName">
@@ -120,7 +119,7 @@ function About({ classname, buttonClass }) {
 
       <div className="aboutBox">
         <div className="box1">
-          <img className='aboutImage' src={profilePic} alt="" />
+          <img className='aboutImage' src="/images/pofilepic.jpg" alt="" />
         </div>
         <div className="box2">
 
@@ -135,8 +134,8 @@ function About({ classname, buttonClass }) {
 
       </div>
       <div className='buttonDiv'>
-      <button onClick={navigateToHome} className='lastButton' ><i class="fa-solid fa-circle-arrow-left"></i></button>
-        <button onClick={navigateToSkills} className='nextButton' ><i class="fa-solid fa-circle-arrow-right"></i></button>
+      <button onClick={scrollToHome} className='lastButton' ><i className="fa-solid fa-circle-arrow-left"></i></button>
+        <button onClick={scrollToSkills} className='nextButton' ><i className="fa-solid fa-circle-arrow-right"></i></button>
       </div>
 
 

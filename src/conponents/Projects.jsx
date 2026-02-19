@@ -1,7 +1,4 @@
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
-
-import React, { useRef, useState, useEffect } from 'react'
+import React from 'react'
 
 function Projects() {
 
@@ -32,7 +29,7 @@ function Projects() {
 
 
   return (
-    <div className='projects'>
+    <div className='projects' id="projects">
 
       <h1>PROJECTS</h1>
       <div className="projectsList">

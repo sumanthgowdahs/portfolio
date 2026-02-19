@@ -3,31 +3,41 @@ import gsap from 'gsap';
 import React, { useEffect, useState } from 'react'
 
 function CursorDiv({toggle}) {
-  let [cursorMove, setCursorMove] = useState({x:0,y:0})
-  // console.log(toggle);
+  const [cursorMove, setCursorMove] = useState({x:0,y:0})
+  const [isHovering, setIsHovering] = useState(false)
 
- 
+  useEffect(() => {
+    const handlePointerMove = (event) => {
+      const { clientX, clientY } = event
+      setCursorMove({ x: clientX, y: clientY })
 
-    useEffect(() => {
-      const handleMouseMove = (event) => {
-        setCursorMove({x: event.clientX, y: event.clientY });
-      };
+      const el = document.elementFromPoint(clientX, clientY)
+      if (el && el.closest) {
+        const textHoverSelector =
+          'p, span, h1, h2, h3, h4, h5, h6, a, button, li, .links, .projectName, .homeButton, .nextButton, .lastButton'
+        setIsHovering(Boolean(el.closest(textHoverSelector)))
+      } else {
+        setIsHovering(false)
+      }
+    };
+
+    document.addEventListener('pointermove', handlePointerMove);
   
-      document.addEventListener('mousemove', handleMouseMove);
-  
-      return () => {
-        document.removeEventListener('mousemove', handleMouseMove);
-      };
-    }, [cursorMove]);
+    return () => {
+      document.removeEventListener('pointermove', handlePointerMove);
+    };
+  }, []);
 
     // console.log(cursorMove);
 
     useGSAP(()=>{
       gsap.to(".cursorDiv , .cursorDiv2" , {
-        duration:0.2,
+        duration:0.08,
+        ease: "power3.out",
         x: cursorMove.x,
-        y:cursorMove.y,
-        
+        y: cursorMove.y,
+        xPercent: -50,
+        yPercent: -50,
       })
     },[cursorMove])
     // useGSAP(()=>{
@@ -41,6 +51,7 @@ function CursorDiv({toggle}) {
   
 
  let cursorDivClassName = toggle? "cursorDiv" : "cursorDiv2"
+ if (isHovering) cursorDivClassName += " cursor-hover"
   return (
     <div  className={cursorDivClassName}></div>
   )

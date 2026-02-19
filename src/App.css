@@ -23,53 +23,88 @@
 }
 
 .app {
-  width: 100vw;
+  width: 100%;
   /* height: 100vh; */
 }
 
-.app .cursorDiv{
+.app .cursorDiv,
+.app .cursorDiv2{
   width: 10px;
   height: 10px;
   border-radius: 50%;
   background-color: white;
-  position: sticky ;
-  top: 0%; 
-  z-index: 1;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.2s ease,
+    height 0.2s ease,
+    border 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
 }
+
 .app .cursorDiv2{
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
   background-color: black;
-  position: sticky ;
-  top: 0%;
-  
+}
+
+.app .cursor-hover{
+  width: 40px;
+  height: 40px;
+  background-color: transparent;
+  border: 2px solid white;
 }
 
 nav {
-  width: 100vw;
+  width: 100%;
   height: 10vh;
   display: flex;
   align-items: center;
   justify-content: center;
   /* background-color: black; */
-  gap: 30px;
+  gap: 20px;
   position: sticky;
   top: 0px;
   z-index: 111;
   /* background: transparent; */
+  background-color: transparent;
 }
 
 nav .links {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   text-decoration: none;
   cursor: pointer;
   font-family: var(---fontStyle1);
+  background: transparent;
+  border: none;
+  padding: 6px 10px;
+  color: inherit;
+  font-size: 15px;
+  line-height: 1;
+  outline: none;
+  transition: transform 0.2s ease;
 }
 
 nav .links:hover {
   transform: scale(1.2);
   /* color: red; */
 
+}
+
+nav .links:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+nav .theme {
+  display: flex;
+  align-items: center;
 }
 
 .app {
@@ -102,8 +137,8 @@ nav .buttonDark {
 /* & Home */
 .home {
   background-color: var(---backGroundColor1);
-  width: 100vw;
-  height: 90vh;
+  width: 100%;
+  min-height: 90vh;
   display: flex;
   color: white;
   justify-content: center;
@@ -167,8 +202,7 @@ nav .buttonDark {
 } */
 
 .buttonDiv {
-
-  width: 100vw;
+  width: 100%;
   height: 20vh;
   padding: 50px;
   display: flex;
@@ -191,7 +225,7 @@ nav .buttonDark {
 
 /* & about */
 .about {
-  width: 100vw;
+  width: 100%;
   /* height: 100vh; */
   display: flex;
   flex-direction: column;
@@ -268,7 +302,7 @@ nav .buttonDark {
 
 /* & skills */
 .Skills {
-  width: 100vw;
+  width: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -374,7 +408,7 @@ border-radius: 9px;
 /* & projects */
 
 .projects{
-  width: 100vw;
+  width: 100%;
   /* height: 100vh; */
   display: flex;
   align-items: center;
@@ -384,8 +418,8 @@ border-radius: 9px;
 }
 
 .projects .projectsList{
-  width: 100vw;
-  height: 800vh;
+  width: 100%;
+  height: auto;
   /* background-color: red; */
 }
 .projects .projectsList .projectName{
@@ -432,6 +466,194 @@ border-radius: 9px;
   height: 100%;
   border-radius: 20px;
 
+}
+
+
+html,
+body {
+  scroll-behavior: smooth;
+}
+
+/* Responsive styles */
+
+@media (max-width: 1024px) {
+  nav {
+    height: auto;
+    padding: 10px 20px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .home {
+    padding: 40px 16px;
+    text-align: center;
+  }
+
+  .introSection .introNames .myName {
+    font-size: 10vw;
+  }
+
+  .home .introParagraph {
+    font-size: 2.6vw;
+  }
+
+  .about .aboutBox {
+    width: 95%;
+  }
+
+  .skillsAll,
+  .skillsDetails .skillBox {
+    width: 95%;
+  }
+}
+
+@media (max-width: 768px) {
+  nav {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 8px 12px;
+  }
+
+  nav .links {
+    font-size: 14px;
+  }
+
+  .home {
+    flex-direction: column;
+    min-height: auto;
+    padding: 60px 16px 40px;
+  }
+
+  .introSection {
+    align-items: center;
+    text-align: center;
+  }
+
+  .introNames {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .home .introParagraph {
+    font-size: 14px;
+    padding: 0 8px;
+  }
+
+  .buttonDiv {
+    width: 100%;
+    height: auto;
+    padding: 24px 16px 32px;
+    justify-content: center;
+  }
+
+  .buttonDiv button {
+    width: 36px;
+    height: 36px;
+    font-size: 28px;
+  }
+
+  .about .aboutBox {
+    flex-direction: column;
+    width: 95%;
+    margin-bottom: 32px;
+  }
+
+  .about .aboutBox .box1,
+  .about .aboutBox .box2 {
+    width: 100%;
+    padding: 16px;
+  }
+
+  .about .aboutBox .box1 img {
+    width: 100%;
+  }
+
+  .about .buttonDiv {
+    position: static;
+    width: 100%;
+    justify-content: space-between;
+    padding: 0 24px 24px;
+  }
+
+  .Skills {
+    padding: 40px 12px;
+  }
+
+  .Skills .buttonDiv {
+    position: static;
+    width: 100%;
+    justify-content: space-between;
+    margin-top: 24px;
+  }
+
+  .skillsAll {
+    flex-direction: column;
+    max-height: none;
+    overflow-y: visible;
+    width: 100%;
+    padding: 24px 16px;
+  }
+
+  .skillsAll .box1,
+  .skillsAll .box2 {
+    width: 100%;
+    padding: 16px 8px;
+    text-align: center;
+  }
+
+  .skillsAll .box2 img {
+    width: 100px;
+    height: 100px;
+  }
+
+  .skillsDetails {
+    margin-bottom: 32px;
+  }
+
+  .skillsDetails .skillBox {
+    flex-direction: column;
+    width: 100%;
+    padding: 24px 16px;
+  }
+
+  .skillsDetails .skillBox .box1,
+  .skillsDetails .skillBox .box2 {
+    width: 100%;
+    padding: 16px 8px;
+    text-align: center;
+  }
+
+  .skillsDetails .skillBox .box2 img {
+    width: 140px;
+    height: 140px;
+  }
+
+  .projects {
+    padding: 40px 12px 60px;
+  }
+
+  .projects .projectsList {
+    width: 100%;
+  }
+
+  .projects .projectsList .projectName {
+    width: 100%;
+    height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 12px;
+    font-size: 24px;
+  }
+
+  .projects .projectsList .projectName .ProjectImageDiv {
+    position: static;
+    width: 100%;
+    height: 180px;
+    margin-top: 8px;
+    display: block;
+    opacity: 1;
+  }
 }
 
 
