@@ -3,13 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Sumanth Gowda, frontend developer and VTU engineering graduate. Explore my React applications, JavaScript projects and interface work."
-    />
-    <title>Sumanth Gowda — Frontend Developer</title>
+    <meta name="description" content="Frontend and React Native developer building web and mobile applications. Explore engineering case studies, demos, and experience." />
+    <title>Sumanth Gowda — Frontend &amp; Mobile Developer</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sumanth Gowda — Frontend &amp; Mobile Developer" />
+    <meta property="og:description" content="Frontend and React Native developer building web and mobile applications." />
+    <meta property="og:image" content="/images/portrait.webp" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Sumanth Gowda — Frontend &amp; Mobile Developer" />
+    <meta name="twitter:description" content="Frontend and React Native developer building web and mobile applications." />
+    <meta name="twitter:image" content="/images/portrait.webp" />
     <link rel="preload" as="image" href="/images/portrait.webp" type="image/webp" fetchpriority="high" />
     <link rel="icon" href="/mark.svg" />
+    <script>
+      try {
+        const theme = localStorage.getItem('theme');
+        document.documentElement.classList.toggle('dark', theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
