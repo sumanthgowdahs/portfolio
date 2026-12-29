@@ -2,7 +2,7 @@ import PropTypes from 'prop-types'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Menu, X, Moon, Sun } from 'lucide-react'
 
-const sections = [['Home', 'home'], ['Experience', 'experience'], ['Projects', 'projects'], ['Playground', 'playground'], ['Skills', 'skills']]
+const sections = [['Home', 'home'], ['Experience', 'experience'], ['Projects', 'projects'], ['Skills', 'skills']]
 export default function Header({ home }) {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('home')

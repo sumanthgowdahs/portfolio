@@ -1,6 +1,6 @@
 # Sumanth Gowda — Portfolio
 
-A React/Vite portfolio with GSAP motion, static case study and note pages, a printable resume, and interactive engineering demos.
+A React/Vite portfolio with GSAP motion, static case study and note pages, and a printable resume.
 
 ## Develop
 ```sh
@@ -25,4 +25,3 @@ Set `SITE_URL` to the final production origin for canonical URLs, absolute socia
 - Edit profile, skills, contact links, case studies and engineering notes in `src/data.js`.
 - The professional case studies are public-safe summaries; illustrative mockups are not employer screenshots.
 - The PDF resume is stored in `public/resume.pdf`; regenerate it after updating career content using the browser's print-to-PDF function on `/resume/`.
-- The render lab counts committed React renders, not elapsed performance. The spring lab integrates a damped spring and honors reduced motion.

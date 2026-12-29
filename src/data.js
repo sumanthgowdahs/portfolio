@@ -46,5 +46,5 @@ export function routeInfo(path) {
   if (note) return { kind: 'note', item: note, title: note.title + ' | Sumanth Gowda', description: note.summary }
   if (normalized === '/resume') return { kind: 'resume', title: 'Resume | Sumanth Gowda', description: 'Frontend and mobile developer resume.' }
   if (normalized !== '/') return { kind: 'missing', title: 'Page not found | Sumanth Gowda', description: 'Page not found.' }
-  return { kind: 'home', title: 'Sumanth Gowda — Frontend & Mobile Developer', description: 'Frontend and React Native developer building web and mobile applications. Explore engineering case studies, demos, and experience.' }
+  return { kind: 'home', title: 'Sumanth Gowda — Frontend & Mobile Developer', description: 'Frontend and React Native developer building web and mobile applications. Explore engineering case studies and experience.' }
 }
