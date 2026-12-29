@@ -689,3 +689,71 @@ footer {
     padding: 18px;
   }
 }
+
+.reading-progress {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.split h2 {
+  position: relative;
+  align-self: start;
+}
+.flourish {
+  width: 2.7em;
+  top: 115%;
+  left: 0.4em;
+}
+#contact h2 {
+  position: relative;
+  width: fit-content;
+  margin: 0 auto 0.55em;
+}
+.orbit {
+  width: 126%;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-2deg);
+}
+.media-icons {
+  --fold: 0;
+}
+.media-icons svg:first-child {
+  translate: calc(75% * var(--fold)) 0;
+  rotate: calc(16deg * var(--fold));
+}
+.media-icons svg:last-child {
+  translate: calc(-75% * var(--fold)) 0;
+  rotate: calc(-16deg * var(--fold));
+}
+@media (max-width: 760px) {
+  .flourish {
+    display: none;
+  }
+  #contact h2 {
+    font-size: min(15vw, 80px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .featured, .talk, .primary {
+    transition: background-color 0.25s, color 0.25s, transform 0.25s;
+  }
+  .featured:hover {
+    transform: translateY(-4px);
+  }
+  a svg.lucide-arrow-up-right, .primary svg, .media-icons svg {
+    transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+  }
+  a:is(:hover, :focus-visible) svg.lucide-arrow-up-right {
+    transform: translate(3px, -3px);
+  }
+  .primary:hover .lucide-arrow-down {
+    transform: translateY(4px);
+  }
+  .featured:hover .media-icons svg:nth-child(2) {
+    transform: translateY(-29%) rotate(6deg);
+  }
+}

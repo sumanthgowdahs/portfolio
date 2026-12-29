@@ -18,6 +18,7 @@ import {
   BedDouble,
   Tv,
 } from 'lucide-react'
+import { usePortfolioMotion } from './motion'
 import './App.css'
 
 const github = 'https://github.com/sumanthgowdahs'
@@ -60,6 +61,7 @@ function Header() {
         }
       }}
     >
+      <div className="reading-progress" aria-hidden="true" />
       <div className="wrap bar">
         <a className="signature" href="#home" onClick={() => setOpen(false)}>
           Sumanth<span>.</span>
@@ -258,6 +260,7 @@ function Projects() {
 }
 
 export default function App() {
+  usePortfolioMotion()
   return (
     <>
       <Header />
@@ -296,6 +299,9 @@ export default function App() {
         <section id="about" className="split">
           <h2>
             About me<span>.</span>
+            <svg className="ink flourish" viewBox="0 0 160 80" aria-hidden="true">
+              <path d="M5 9C15 75 102 77 90 37C82 10 42 71 150 48M131 36L152 47L135 66" />
+            </svg>
           </h2>
           <div>
             <h3>I’m Sumanth Gowda.</h3>
@@ -315,6 +321,9 @@ export default function App() {
         <section id="skills" className="split">
           <h2>
             Skills<span>.</span>
+            <svg className="ink flourish" viewBox="0 0 160 80" aria-hidden="true">
+              <path d="M7 48L54 17L32 55L99 11L65 61L145 19L113 57L151 43" />
+            </svg>
           </h2>
           <dl>
             {Object.entries({
@@ -334,6 +343,9 @@ export default function App() {
         <section id="contact">
           <h2>
             Let’s talk<span>.</span>
+            <svg className="ink orbit" viewBox="0 0 540 185" aria-hidden="true">
+              <path d="M398 21C275 4 9 -1 8 95C7 200 534 202 532 90C531 4 321 1 168 24" />
+            </svg>
           </h2>
           <p>
             Have a project in mind? Reach me on X or explore my code on GitHub.
