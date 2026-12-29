@@ -106,7 +106,7 @@ function Portrait() {
     <div className="portrait">
       <div className="print">
         <img
-          src="/images/pofilepic.jpg"
+          src="/images/portrait.webp"
           alt="Sumanth Gowda overlooking a city skyline"
         />
       </div>
