@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 import {
   ArrowUpRight,
+  Image,
+  Film,
+  AudioLines,
   ArrowDown,
   ArrowUp,
   Github,
@@ -43,6 +46,7 @@ function Header() {
       )
       setActive(current.at(-1))
     }
+    document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" })
     update()
     window.addEventListener('scroll', update)
     return () => window.removeEventListener('scroll', update)
@@ -211,6 +215,23 @@ function Projects() {
           View all on GitHub <ArrowUpRight />
         </a>
       </div>
+      <a className="featured" href="https://www.klipnest.com/">
+        <div>
+          <strong>Featured project</strong>
+          <h3>KlipNest</h3>
+          <p>
+            I built 16 free tools for editing images, video and audio right in
+            your browser. Convert photos, trim clips or merge audio files
+            without uploading them to a server.
+          </p>
+          <span>Visit klipnest.com <ArrowUpRight /></span>
+        </div>
+        <div className="media-icons" aria-hidden="true">
+          <Image />
+          <Film />
+          <AudioLines />
+        </div>
+      </a>
       <div className="grid">
         {projects.map(({ name, repo, stack, copy, art }) => (
           <article key={repo}>

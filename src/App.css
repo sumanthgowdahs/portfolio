@@ -618,3 +618,74 @@ footer {
     transition: none !important;
   }
 }
+
+.featured {
+  display: flex;
+  justify-content: space-between;
+  background: #203fd2;
+  color: white;
+  padding: clamp(26px, 4vw, 56px);
+  border-radius: 20px;
+  margin-bottom: 32px;
+}
+.featured:hover {
+  background: #1933b4;
+  color: white;
+}
+.featured strong {
+  font: 26px Caveat;
+  color: #ffe171;
+}
+.featured h3 {
+  font-size: clamp(42px, 5vw, 68px);
+  letter-spacing: -0.065em;
+}
+.featured p {
+  max-width: 485px;
+  font-weight: 400;
+  color: #f4f6ff;
+  margin: 6px 0 24px;
+}
+.featured span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.media-icons {
+  display: flex;
+  justify-content: center;
+  flex: 0 0 43%;
+}
+.media-icons svg {
+  width: clamp(78px, 9vw, 128px);
+  height: auto;
+  padding: 6%;
+  color: #142466;
+  background: #aff1d3;
+  border-radius: 22%;
+  box-shadow: 0 10px 20px #00135b47;
+  transform: rotate(-16deg);
+}
+.media-icons svg:nth-child(2) {
+  z-index: 1;
+  margin: 0 -5%;
+  background: #ffda47;
+  transform: translateY(-18%);
+}
+.media-icons svg:last-child {
+  background: #ffb692;
+  transform: rotate(16deg);
+}
+@media (max-width: 760px) {
+  .featured {
+    flex-direction: column-reverse;
+    gap: 24px;
+  }
+  .media-icons {
+    width: 100%;
+    margin-top: 20px;
+  }
+  .media-icons svg {
+    padding: 18px;
+  }
+}
